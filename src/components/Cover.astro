@@ -1,0 +1,114 @@
+---
+const { title, subtitle, coverImage } = Astro.props;
+---
+
+<div class="cover">
+  <div class="cover-image" class:list={[coverImage && 'with-image']}>
+    {coverImage && <img src={coverImage} alt="Cover" loading="eager" />}
+  </div>
+  <div class="cover-content">
+    <div class="cover-meta">电子杂志 · 2025</div>
+    <h1 class="cover-title">{title}</h1>
+    <p class="cover-subtitle">{subtitle}</p>
+    <div class="cover-scroll">
+      <span>向下滚动阅读</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #faf9f7 0%, #f5f3f0 100%);
+    z-index: -1;
+  }
+
+  .cover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.15;
+    z-index: -1;
+  }
+
+  .cover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cover-content {
+    text-align: center;
+    max-width: 600px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .cover-meta {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-accent-dark);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cover-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.05em;
+  }
+
+  .cover-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-style: italic;
+    color: var(--color-text-light);
+    font-family: var(--font-serif);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .cover-scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-light);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+
+  .cover-scroll svg {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(8px);
+    }
+  }
+</style>

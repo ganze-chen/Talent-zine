@@ -1,0 +1,15 @@
+{
+  "name": "talent-zine",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.8",
+    "@astrojs/check": "^0.9.4",
+    "astro": "^4.16.12"
+  }
+}
